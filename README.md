@@ -43,7 +43,7 @@ rootfs. The broad LXC bind nevertheless lets **guest root** write the sibling
 `/ironwolf/backups/homelab-critical/restic`; Docker's narrower app mount does not
 protect against compromise of the privileged guest.
 
-The [PROXMOX archive-isolation proposal](../PROXMOX/docs/critical-backups.md#archive-isolation-proposal--not-deployed)
+The [PROXMOX archive-isolation proposal](../PROXMOX/docs/critical-backups.md#archive-exposure)
 would narrow the guest bind to `/mnt/ironwolf/Immich → /ironwolf/Immich`, keeping
 upload, application-managed backup and documented import paths unchanged.
 The proposal is not applied. Host NFS exposure must be corrected in the same
