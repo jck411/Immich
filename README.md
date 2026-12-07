@@ -79,6 +79,13 @@ the current model: retune it after changing models. Edits to the album by hand a
 - Check: `pct exec 113 -- journalctl -u tv-screensaver-album -n 5`. Run now:
   `pct exec 113 -- systemctl start tv-screensaver-album`.
 
+## Assistant access
+
+Winston (`jack_personal`) and Penelope (`default`) each have their own all-permission API key on
+Jack's account, as `IMMICH_URL` and `IMMICH_API_KEY` in their profile `.env`, so they can tag,
+organise and delete like Karen. Karen works through root on CT113. Revoke a key under Account
+Settings → API Keys.
+
 ## Deploy
 
 ### Prerequisites (Proxmox host)
