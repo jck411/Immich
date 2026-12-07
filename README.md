@@ -65,8 +65,9 @@ and database disk, not original-photo recovery.
 
 The living-room Streamer's screensaver (Immich TV app, Albums mode) shows the album
 **TV Screensaver**: Jack's photos and videos from 2021 on that show any detected face
-(Immich face detection, named or not) or a dog (CLIP distance to "a photo of a dog" below 0.77, checked by eye on
-samples). Edits to the album by hand are overwritten.
+(Immich face detection, named or not) or a dog (smart-search distance to "a photo of a dog" below 0.93, checked by eye on
+samples). The script uses whichever smart-search model Immich is set to, but the 0.93 cut-off only suits
+the current model: retune it after changing models. Edits to the album by hand are overwritten.
 
 - Installed in CT113: `/opt/immich/tv-screensaver/sync.py`, plus
   `tv-screensaver-album.service` and `.timer` in `/etc/systemd/system`. It runs daily at 04:30
@@ -117,6 +118,9 @@ back to the CPU. `devN` reads the current numbers at container start.
 
 Administration → Settings → Video Transcoding → Hardware Acceleration is set to
 **NVENC** with hardware decoding on, so video conversion runs on the RTX 3070.
+Machine Learning → Smart Search uses `ViT-SO400M-16-SigLIP2-384__webli` (best English model in
+Immich's list that fits the card). Changing it needs a full Smart Search re-run (about 45 minutes on
+the card) and a TV Screensaver dog cut-off retune.
 To confirm both GPU paths after a driver, kernel or Immich change:
 
 ```bash

@@ -9,9 +9,8 @@ KEY = open("/opt/immich/tv-screensaver/api-key").read().strip()
 OWNER = "133bd102-8e69-4925-bae5-b9644c7ee9c8"      # Jack
 SINCE = "2021-01-01"
 DOG_TEXT = "a photo of a dog"
-DOG_MAX_DIST = 0.77   # CLIP cosine distance; checked by eye 2026-11-10 (<0.77 all dogs, 0.77-0.78 mostly not)
+DOG_MAX_DIST = 0.93   # cosine distance for ViT-SO400M-16-SigLIP2-384__webli, checked by eye (<0.93 ~all dogs, 0.93-0.95 half); retune if the model changes
 ALBUM = "TV Screensaver"
-MODEL = "ViT-B-32__openai"
 
 def sh(*cmd, inp=None):
     return subprocess.run(cmd, input=inp, capture_output=True, text=True, check=True).stdout
@@ -28,7 +27,9 @@ def sql(q):
     return [l for l in sh("docker", "exec", "-i", "immich_postgres", "psql", "-U", "postgres",
                           "-d", "immich", "-At", "-v", "ON_ERROR_STOP=1", inp=q).splitlines() if l]
 
-entries = json.dumps({"clip": {"textual": {"modelName": MODEL}}})
+model = sql("""select coalesce(value->'machineLearning'->'clip'->>'modelName', 'ViT-B-32__openai')
+               from system_metadata where key='system-config';""")
+entries = json.dumps({"clip": {"textual": {"modelName": model[0] if model else "ViT-B-32__openai"}}})
 vec = json.loads(sh("docker", "exec", "immich_server", "curl", "-sf", "-F", "entries=" + entries,
                     "-F", "text=" + DOG_TEXT, "http://immich_machine_learning:3003/predict"))["clip"]
 assert vec.startswith("[") and vec.count(",") > 100, "bad embedding"
