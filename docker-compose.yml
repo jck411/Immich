@@ -46,6 +46,9 @@ services:
       - model-cache:/cache
     env_file:
       - .env
+    environment:
+      # The image sets no locale; SigLIP2 tokenizer files are UTF-8 and fail to load as ASCII
+      - PYTHONUTF8=1
     restart: always
     healthcheck:
       disable: false
