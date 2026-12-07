@@ -1,0 +1,6 @@
+[Unit]
+Description=Archive Jack's screenshots and information pictures in Immich
+After=docker.service
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/immich/info-archive/archive.py

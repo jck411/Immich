@@ -1,0 +1,7 @@
+[Unit]
+Description=Nightly archive of screenshots and information pictures (before the TV Screensaver sync)
+[Timer]
+OnCalendar=*-*-* 04:00 America/New_York
+Persistent=true
+[Install]
+WantedBy=timers.target

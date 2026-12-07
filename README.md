@@ -60,6 +60,7 @@ and database disk, not original-photo recovery.
 | `.env.example` | Template environment variables |
 | `setup.sh` | Idempotent LXC bootstrap (Docker + NVIDIA toolkit + start) |
 | `tv-screensaver/` | Nightly "TV Screensaver" album sync (see below) |
+| `info-archive/` | Nightly archive of screenshots and information pictures (see below) |
 
 ## TV Screensaver album
 
@@ -67,7 +68,8 @@ The living-room Streamer's screensaver (Immich TV app, Albums mode) shows the al
 **TV Screensaver**: Jack's photos and videos from 2021 on that show any detected face
 (Immich face detection, named or not) or a dog (smart-search distance to "a photo of a dog" below 0.93, checked by eye on
 samples). The script uses whichever smart-search model Immich is set to, but the 0.93 cut-off only suits
-the current model: retune it after changing models. Edits to the album by hand are overwritten.
+the current model: retune it after changing models. Archived pictures are left out (see the
+information-picture archive below). Edits to the album by hand are overwritten.
 
 - Installed in CT113: `/opt/immich/tv-screensaver/sync.py`, plus
   `tv-screensaver-album.service` and `.timer` in `/etc/systemd/system`. It runs daily at 04:30
@@ -78,6 +80,29 @@ the current model: retune it after changing models. Edits to the album by hand a
   if ML or face data went missing.
 - Check: `pct exec 113 -- journalctl -u tv-screensaver-album -n 5`. Run now:
   `pct exec 113 -- systemctl start tv-screensaver-album`.
+
+## Information-picture archive
+
+Jack's screenshots and pictures taken for information (documents, IDs, medical screens,
+receipts, labels, parts, screens) are archived automatically. They leave the timeline and,
+because the screensaver sync only takes timeline pictures, the TV too. They stay
+searchable under Archive. Nothing is deleted.
+
+- Screenshots are recognised by file name, or as PNG/WebP without a camera. Other pictures
+  are compared with "information" and "memory" descriptions via smart search, plus the amount
+  of text Immich's OCR read. A picture with a face needs stronger evidence. The cut-offs suit only
+  `ViT-SO400M-16-SigLIP2-384__webli`; the script refuses to run under another model.
+- Each picture is judged once, after smart search, OCR and face detection have finished on it.
+  Judged IDs go to `/opt/immich/info-archive/seen.txt`, so a picture Jack unarchives stays
+  unarchived.
+- Installed in CT113: `/opt/immich/info-archive/archive.py`, `info-archive.service` and
+  `.timer`. It runs daily at 04:00 New York time, before the screensaver sync.
+- Its own API key (`/opt/immich/info-archive/api-key`, mode 600, not in Git) has only
+  `asset.update`.
+- It stops with an error instead of archiving more than 1,000 pictures in one run. For a
+  deliberate large run, use `--backfill`.
+- Check: `pct exec 113 -- journalctl -u info-archive -n 5`. Run now:
+  `pct exec 113 -- systemctl start info-archive`.
 
 ## Assistant access
 
