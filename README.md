@@ -83,12 +83,15 @@ information-picture archive below). Edits to the album by hand are overwritten.
 
 ## Information-picture archive
 
-Jack's screenshots and pictures taken for information (documents, IDs, medical screens,
-receipts, labels, parts, screens) are archived automatically. They leave the timeline and,
+Jack's screenshots, downloads (Reddit, browser, Instagram, AI images), WhatsApp pictures and
+pictures taken for information (documents, IDs, medical screens, receipts, labels, parts,
+screens) are archived automatically. They leave the timeline and,
 because the screensaver sync only takes timeline pictures, the TV too. They stay
 searchable under Archive. Nothing is deleted.
 
-- Screenshots are recognised by file name, or as PNG/WebP without a camera. Other pictures
+- Screenshots are recognised by file name, or as PNG/WebP without a camera. WhatsApp
+  pictures are recognised by their `-WA` name; other downloads as pictures without a camera
+  whose names aren't a camera's (`IMG_`, `PXL_`, `DSC`, date-time). Other pictures
   are compared with "information" and "memory" descriptions via smart search, plus the amount
   of text Immich's OCR read. A picture with a face needs stronger evidence. The cut-offs suit only
   `ViT-SO400M-16-SigLIP2-384__webli`; the script refuses to run under another model.

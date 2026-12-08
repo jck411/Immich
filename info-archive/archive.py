@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Archive Jack's "information" pictures (screenshots, documents, IDs, screens, receipts,
-labels, parts) so they leave the timeline and the TV Screensaver album. Run nightly by
-info-archive.timer, before the screensaver sync. Each picture is judged once, after Immich
-has finished smart search, OCR and face detection on it; picture IDs already judged are kept
+"""Archive Jack's "information" pictures (screenshots, downloads, WhatsApp pictures,
+documents, IDs, screens, receipts, labels, parts) so they leave the timeline and the TV
+Screensaver album. Run nightly by info-archive.timer, before the screensaver sync. Each
+picture is judged once, after Immich has finished smart search, OCR and face detection on it; picture IDs already judged are kept
 in seen.txt, so anything Jack unarchives stays unarchived. `--backfill` lifts the size guard."""
 import json, os, re, subprocess, sys, urllib.request
 
@@ -42,10 +42,18 @@ def embed(text):
     assert vec.startswith("[") and vec.count(",") > 100, "bad embedding"
     return vec
 
+CAMERA_NAME = re.compile(r"^(IMG_|PXL_|DSC|MVIMG|Burst|Photo |\d{8}_\d{6}|0+PORTRAIT)", re.I)
+
+def is_download(name, make):
+    """WhatsApp pictures, and pictures with no camera that aren't named like a camera's
+    (Reddit, browser, Instagram and AI downloads)."""
+    return bool(re.search(r"-WA\d+\.", name, re.I)) or (not make and not CAMERA_NAME.match(name))
+
 def is_info(name, make, ocr, faces, margin):
     """margin = (distance to nearest memory prompt) - (distance to nearest info prompt);
     positive leans info. ocr = characters of text Immich read in the picture."""
-    if re.search(r"screenshot", name, re.I) or (name.lower().endswith((".png", ".webp")) and not make):
+    if (re.search(r"screenshot", name, re.I) or is_download(name, make)
+            or (name.lower().endswith((".png", ".webp")) and not make)):
         return True
     if faces:   # a face needs stronger evidence: IDs and screens qualify, people holding things don't
         return margin > 0.06 or (margin > 0 and ocr >= 20)
