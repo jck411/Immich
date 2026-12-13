@@ -1,0 +1,20 @@
+# Imported once into Config/immichframe.db on first start; later changes go through the admin UI
+# (or delete the db and restart to re-import this file).
+# The API key lives only in CT113 at /opt/immichframe/Config/api.key (mode 600, not in Git).
+General:
+  Interval: 30
+  ShowClock: true
+  ClockFormat: "h:mm a"
+  ShowProgressBar: false
+  ShowPeopleDesc: false
+  ShowTagsDesc: false
+  ShowAlbumName: false
+  ShowImageDesc: false
+  UnitSystem: imperial
+  WeatherLatLong: "28.60,-81.34"
+  Layout: splitview
+Accounts:
+  - ImmichServerUrl: "http://192.168.1.113:2283"
+    ApiKeyFile: "/app/Config/api.key"
+    Albums:
+      - 1be07cc6-c676-46bf-add6-a721290f9558

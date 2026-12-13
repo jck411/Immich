@@ -1,0 +1,15 @@
+# ImmichFrame: photo frame server for the Echo Show screens (see ../README.md).
+name: immichframe
+
+services:
+  immichframe:
+    container_name: immichframe
+    # v1.0.39+ needs Immich v3.2+; raise this after upgrading Immich.
+    image: ghcr.io/immichframe/immichframe:v1.0.38.0
+    environment:
+      TZ: America/New_York
+    volumes:
+      - ./Config:/app/Config
+    ports:
+      - '8080:8080'
+    restart: always

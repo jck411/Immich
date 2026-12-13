@@ -60,6 +60,7 @@ and database disk, not original-photo recovery.
 | `.env.example` | Template environment variables |
 | `setup.sh` | Idempotent LXC bootstrap (Docker + NVIDIA toolkit + start) |
 | `tv-screensaver/` | Nightly "TV Screensaver" album sync (see below) |
+| `immichframe/` | ImmichFrame photo-frame server for the Echo/tablet screens (see below) |
 | `info-archive/` | Nightly archive of screenshots and information pictures (see below) |
 
 ## TV Screensaver album
@@ -80,6 +81,27 @@ information-picture archive below). Edits to the album by hand are overwritten.
   if ML or face data went missing.
 - Check: `pct exec 113 -- journalctl -u tv-screensaver-album -n 5`. Run now:
   `pct exec 113 -- systemctl start tv-screensaver-album`.
+
+## ImmichFrame
+
+[ImmichFrame](https://immichframe.dev) serves the **TV Screensaver** album as a
+photo frame with a clock at `http://192.168.1.113:8080` (LAN only), for the
+ImmichFrame Android app on the Echo Show screens. No screen uses it yet; the
+Echos still run the echo-kiosk slideshow until they are switched over.
+
+- Installed in CT113 at `/opt/immichframe` from [`immichframe/`](immichframe/), as its
+  own compose project (`docker compose` in that folder). The image is pinned to
+  v1.0.38.0 because v1.0.39+ needs Immich v3.2 or newer; raise it after an Immich upgrade.
+- Settings: `Config/Settings.yml` was imported once into `Config/immichframe.db`
+  (owned by uid 1000, the container user). To change them, edit the file here, push it,
+  delete the db in CT113 and restart the container. The admin UI stays disabled because no
+  admin password is set.
+- Its own API key (`/opt/immichframe/Config/api.key`, mode 600, uid 1000, not in Git) is
+  named "ImmichFrame (Echo screens, read-only)" and has only the read permissions
+  ImmichFrame documents.
+- Weather needs a free OpenWeatherMap key (`WeatherApiKey`); none is set yet.
+- Check: `pct exec 113 -- docker logs --tail 20 immichframe`;
+  `curl -s -o /dev/null -w '%{http_code}' http://192.168.1.113:8080/api/Asset/RandomImageAndInfo`.
 
 ## Information-picture archive
 
