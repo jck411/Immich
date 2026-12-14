@@ -85,9 +85,10 @@ information-picture archive below). Edits to the album by hand are overwritten.
 ## ImmichFrame
 
 [ImmichFrame](https://immichframe.dev) serves the **TV Screensaver** album as a
-photo frame with a clock at `http://192.168.1.113:8080` (LAN only), for the
-ImmichFrame Android app on the Echo Show screens. No screen uses it yet; the
-Echos still run the echo-kiosk slideshow until they are switched over.
+photo frame with a clock at `http://192.168.1.113:8080` (LAN only). The wall
+screens show it through Home Assistant's hidden "Photos" dashboard (see
+[HOME-ASSISTANT](../HOME-ASSISTANT/AGENTS.md)); the Echo still runs the old
+echo-kiosk slideshow until it is switched over.
 
 - Installed in CT113 at `/opt/immichframe` from [`immichframe/`](immichframe/), as its
   own compose project (`docker compose` in that folder). The image is pinned to
