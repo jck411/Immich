@@ -10,6 +10,7 @@ General:
   ShowTagsDesc: false
   ShowAlbumName: false
   ShowImageDesc: false
+  ImageLocationFormat: "City"
   UnitSystem: imperial
   WeatherLatLong: "28.60,-81.34"
   Layout: splitview
