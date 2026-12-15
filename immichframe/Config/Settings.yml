@@ -3,6 +3,9 @@
 # The API key lives only in CT113 at /opt/immichframe/Config/api.key (mode 600, not in Git).
 General:
   Interval: 30
+  TransitionDuration: 0
+  ImageZoom: false
+  ImagePan: false
   ShowClock: true
   ClockFormat: "h:mm a"
   ShowProgressBar: false
