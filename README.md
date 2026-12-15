@@ -95,12 +95,16 @@ echo-kiosk slideshow until it is switched over.
   v1.0.38.0 because v1.0.39+ needs Immich v3.2 or newer; raise it after an Immich upgrade.
 - Settings: `Config/Settings.yml` was imported once into `Config/immichframe.db`
   (owned by uid 1000, the container user). To change them, edit the file here, push it,
-  delete the db in CT113 and restart the container. The admin UI stays disabled because no
+  delete the db in CT113 and restart the container (re-add the weather key as below). The admin UI stays disabled because no
   admin password is set.
 - Its own API key (`/opt/immichframe/Config/api.key`, mode 600, uid 1000, not in Git) is
   named "ImmichFrame (Echo screens, read-only)" and has only the read permissions
   ImmichFrame documents.
-- Weather needs a free OpenWeatherMap key (`WeatherApiKey`); none is set yet.
+- Weather uses Jack's OpenWeather key (`OPENWEATHER_API_KEY` in the Bitwarden Homelab
+  project; ImmichFrame calls only the free current-weather API, not his capped One Call
+  plan). The key lives only in `immichframe.db`, never in Git: when re-importing the
+  settings, add `WeatherApiKey` to a temporary copy of `Settings.yml` in CT113, start the
+  container, then restore the Git version of the file.
 - Check: `pct exec 113 -- docker logs --tail 20 immichframe`;
   `curl -s -o /dev/null -w '%{http_code}' http://192.168.1.113:8080/api/Asset/RandomImageAndInfo`.
 
