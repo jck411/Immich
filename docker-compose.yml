@@ -49,6 +49,10 @@ services:
     environment:
       # The image sets no locale; SigLIP2 tokenizer files are UTF-8 and fail to load as ASCII
       - PYTHONUTF8=1
+      # Keep models in GPU memory (default unloads after 5 idle minutes): the Echo's
+      # voice photo search otherwise waits 3-6 s for the text model to reload.
+      - MACHINE_LEARNING_MODEL_TTL=0
+      - MACHINE_LEARNING_PRELOAD__CLIP__TEXTUAL=ViT-SO400M-16-SigLIP2-384__webli
     restart: always
     healthcheck:
       disable: false

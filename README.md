@@ -87,8 +87,7 @@ information-picture archive below). Edits to the album by hand are overwritten.
 [ImmichFrame](https://immichframe.dev) serves the **TV Screensaver** album as a
 photo frame with a clock at `http://192.168.1.113:8080` (LAN only). The wall
 screens show it through Home Assistant's hidden "Photos" dashboard (see
-[HOME-ASSISTANT](../HOME-ASSISTANT/AGENTS.md)); the Echo still runs the old
-echo-kiosk slideshow until it is switched over.
+[HOME-ASSISTANT](../HOME-ASSISTANT/AGENTS.md)).
 
 - Installed in CT113 at `/opt/immichframe` from [`immichframe/`](immichframe/), as its
   own compose project (`docker compose` in that folder). The image is pinned to
@@ -133,6 +132,15 @@ searchable under Archive. Nothing is deleted.
   deliberate large run, use `--backfill`.
 - Check: `pct exec 113 -- journalctl -u info-archive -n 5`. Run now:
   `pct exec 113 -- systemctl start info-archive`.
+
+## Home Assistant photo search
+
+The kitchen Echo's voice photo search (see [HOME-ASSISTANT](../HOME-ASSISTANT/AGENTS.md))
+calls Immich's search API with its own key, "Home Assistant (Echo photos, read-only)"
+(`asset.read`, `asset.view`, `album.read`, `person.read`), kept only in Home Assistant's
+`secrets.yaml`. The machine-learning container keeps its models loaded
+(`MACHINE_LEARNING_MODEL_TTL=0`, text model preloaded, about 3 GB of the card), so a spoken
+search answers in about 0.2 s instead of 3-6 s after idle.
 
 ## Assistant access
 
