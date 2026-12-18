@@ -85,9 +85,10 @@ information-picture archive below). Edits to the album by hand are overwritten.
 ## ImmichFrame
 
 [ImmichFrame](https://immichframe.dev) serves the **TV Screensaver** album as a
-photo frame with a clock at `http://192.168.1.113:8080` (LAN only). The wall
-screens show it through Home Assistant's hidden "Photos" dashboard (see
-[HOME-ASSISTANT](../HOME-ASSISTANT/AGENTS.md)).
+photo frame with a clock at `http://192.168.1.113:8080` (LAN only). Home Assistant's
+hidden "Photos" dashboard keeps it as a fallback view; since 17 Dec the kitchen Echo shows
+Home Assistant's own photo viewer instead, because ImmichFrame's web page can't be told to go
+to the next or previous photo or pause (see [HOME-ASSISTANT](../HOME-ASSISTANT/AGENTS.md)).
 
 - Installed in CT113 at `/opt/immichframe` from [`immichframe/`](immichframe/), as its
   own compose project (`docker compose` in that folder). The image is pinned to
@@ -135,7 +136,7 @@ searchable under Archive. Nothing is deleted.
 
 ## Home Assistant photo search
 
-The kitchen Echo's voice photo search (see [HOME-ASSISTANT](../HOME-ASSISTANT/AGENTS.md))
+The kitchen Echo's photo viewer and voice photo search (see [HOME-ASSISTANT](../HOME-ASSISTANT/AGENTS.md))
 calls Immich's search API with its own key, "Home Assistant (Echo photos, read-only)"
 (`asset.read`, `asset.view`, `album.read`, `person.read`), kept only in Home Assistant's
 `secrets.yaml`. The machine-learning container keeps its models loaded
